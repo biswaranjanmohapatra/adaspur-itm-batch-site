@@ -1,13 +1,19 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { GraduationCap, LogIn, AlertCircle, Eye, EyeOff, User, Lock } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { GraduationCap, LogIn, AlertCircle, CheckCircle, Eye, EyeOff, User, Lock } from 'lucide-react';
 import CuteLamp from '@/components/CuteLamp';
+import { getAuthErrorMessage } from '@/lib/authErrors';
+import { EMAIL_PATTERN } from '@/lib/passwordPolicy';
+
+interface LoginLocationState {
+  from?: string;
+  message?: string;
+}
 
 export default function Login() {
   const [lampOn, setLampOn] = useState(true);
@@ -16,33 +22,69 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const { signIn } = useAuth();
+  const [canResend, setCanResend] = useState(false);
+  const [resending, setResending] = useState(false);
+  const { user, isLoading: authLoading, signIn, resendConfirmation } = useAuth();
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const location = useLocation();
+  const locationState = (location.state ?? {}) as LoginLocationState;
+  const redirectTo = locationState.from && locationState.from.startsWith('/') ? locationState.from : '/dashboard';
+  const [notice, setNotice] = useState(locationState.message ?? '');
+
+  useEffect(() => {
+    if (locationState.message) setNotice(locationState.message);
+  }, [locationState.message]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setIsLoading(true);
+    setNotice('');
+    setCanResend(false);
 
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setError('Please enter your password.');
+      return;
+    }
+
+    setIsLoading(true);
     try {
       const { error: signInError } = await signIn(email, password);
-      
       if (signInError) {
-        setError('Invalid email or password');
+        setError(getAuthErrorMessage(signInError, 'login'));
+        setCanResend(signInError.code === 'email_not_confirmed' || /email not confirmed/i.test(signInError.message));
         setIsLoading(false);
-      } else {
-        // Turn off lamp before navigating
-        setLampOn(false);
-        setTimeout(() => {
-          navigate('/dashboard');
-        }, 600);
+        return;
       }
+      // Turn off lamp before navigating
+      setLampOn(false);
+      setTimeout(() => navigate(redirectTo, { replace: true }), 600);
     } catch (err) {
-      setError('Invalid email or password');
+      setError(getAuthErrorMessage(err, 'login'));
       setIsLoading(false);
     }
   };
+
+  const handleResend = async () => {
+    setResending(true);
+    const { error: resendError } = await resendConfirmation(email);
+    setResending(false);
+    if (resendError) {
+      setError(resendError);
+    } else {
+      setError('');
+      setCanResend(false);
+      setNotice('A new confirmation email is on its way. Open the link in it, then sign in.');
+    }
+  };
+
+  // Already signed in (e.g. returning visitor with a persisted session).
+  if (!authLoading && user && !isLoading) {
+    return <Navigate to={redirectTo} replace />;
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0a12] flex flex-col items-center justify-center p-4 relative overflow-hidden">
@@ -103,6 +145,8 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setLampOn(!lampOn)}
+                aria-label={lampOn ? 'Turn lamp off and hide the sign-in form' : 'Turn lamp on and show the sign-in form'}
+                aria-pressed={lampOn}
                 className="group relative"
               >
                 <motion.div
@@ -142,15 +186,32 @@ export default function Login() {
                 className="overflow-hidden"
               >
                 <div className="p-6 pt-4">
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                    {notice && (
+                      <div role="status" className="flex items-center gap-2 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 text-sm">
+                        <CheckCircle className="w-4 h-4 flex-shrink-0" />
+                        <span>{notice}</span>
+                      </div>
+                    )}
                     {error && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
-                        className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
+                        role="alert"
+                        className="flex flex-wrap items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
                       >
                         <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                        <span>{error}</span>
+                        <span className="flex-1">{error}</span>
+                        {canResend && (
+                          <button
+                            type="button"
+                            onClick={handleResend}
+                            disabled={resending}
+                            className="text-amber-400 hover:text-amber-300 underline underline-offset-2 disabled:opacity-60"
+                          >
+                            {resending ? 'Sending…' : 'Resend confirmation email'}
+                          </button>
+                        )}
                       </motion.div>
                     )}
 
@@ -164,6 +225,8 @@ export default function Login() {
                         <Input
                           id="email"
                           type="email"
+                          autoComplete="email"
+                          inputMode="email"
                           placeholder="your.email@example.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
@@ -183,6 +246,7 @@ export default function Login() {
                         <Input
                           id="password"
                           type={showPassword ? 'text' : 'password'}
+                          autoComplete="current-password"
                           placeholder="••••••••"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
@@ -192,6 +256,7 @@ export default function Login() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -202,7 +267,7 @@ export default function Login() {
                     {/* Forgot password link */}
                     <div className="text-right">
                       <Link
-                        to="/register"
+                        to="/forgot-password"
                         className="text-xs text-gray-500 hover:text-amber-500 transition-colors"
                       >
                         Forgot Password?

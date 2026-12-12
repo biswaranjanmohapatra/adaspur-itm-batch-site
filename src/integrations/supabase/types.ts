@@ -111,6 +111,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_registration_number_available: {
+        Args: { _registration_number: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "student"

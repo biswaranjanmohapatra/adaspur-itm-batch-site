@@ -1,14 +1,15 @@
 import { useState, useMemo } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { GraduationCap, UserPlus, AlertCircle, Eye, EyeOff, CheckCircle, Phone, User, Mail, Hash, Lock } from 'lucide-react';
+import { GraduationCap, UserPlus, AlertCircle, Eye, EyeOff, CheckCircle, Phone, User, Mail, Hash, Lock, MailCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { validateRegistrationNumber, normalizeRegistrationNumber } from '@/lib/registrationValidation';
 import CuteLamp from '@/components/CuteLamp';
+import { EMAIL_PATTERN, MIN_PASSWORD_LENGTH, validateNewPassword } from '@/lib/passwordPolicy';
 
 export default function Register() {
   const [lampOn, setLampOn] = useState(true);
@@ -23,7 +24,10 @@ export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const { signUp } = useAuth();
+  const [confirmationSentTo, setConfirmationSentTo] = useState('');
+  const [resendMessage, setResendMessage] = useState('');
+  const [resending, setResending] = useState(false);
+  const { user, isLoading: authLoading, signUp, resendConfirmation } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -58,8 +62,8 @@ export default function Register() {
       setError('Student name is required');
       return false;
     }
-    if (!formData.email.trim()) {
-      setError('Email is required');
+    if (!EMAIL_PATTERN.test(formData.email.trim())) {
+      setError('Please enter a valid email address');
       return false;
     }
     if (!formData.mobileNumber.trim()) {
@@ -70,12 +74,9 @@ export default function Register() {
       setError('Please enter a valid 10-digit mobile number');
       return false;
     }
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return false;
-    }
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+    const passwordError = validateNewPassword(formData.password, formData.confirmPassword);
+    if (passwordError) {
+      setError(passwordError);
       return false;
     }
     return true;
@@ -90,42 +91,53 @@ export default function Register() {
     setError('');
 
     try {
-      const normalizedRegNumber = normalizeRegistrationNumber(formData.registrationNumber);
-      const batchId = detectedBatch?.batchId || '';
+      const { error: signUpError, needsEmailConfirmation } = await signUp({
+        email: formData.email,
+        password: formData.password,
+        registrationNumber: normalizeRegistrationNumber(formData.registrationNumber),
+        studentName: formData.studentName,
+        mobileNumber: formData.mobileNumber,
+      });
 
-      const { error } = await signUp(
-        formData.email,
-        formData.password,
-        normalizedRegNumber,
-        formData.studentName,
-        batchId,
-        formData.mobileNumber.trim()
-      );
-
-      if (error) {
-        if (error.message?.includes('already registered')) {
-          setError('This email is already registered. Please login instead.');
-        } else if (error.message?.includes('registration_number')) {
-          setError('This registration number is already in use.');
-        } else {
-          setError(error.message || 'Registration failed. Please try again.');
-        }
-      } else {
-        setLampOn(false);
-        setTimeout(() => {
-          toast({
-            title: 'Registration Successful!',
-            description: 'Welcome to the ITM Family. You can now access your batch portal.',
-          });
-          navigate('/dashboard');
-        }, 600);
+      if (signUpError) {
+        setError(signUpError);
+        return;
       }
+
+      if (needsEmailConfirmation) {
+        // No session yet: the account is created, but the email must be confirmed first.
+        setConfirmationSentTo(formData.email.trim().toLowerCase());
+        return;
+      }
+
+      setLampOn(false);
+      setTimeout(() => {
+        toast({
+          title: 'Registration Successful!',
+          description: 'Welcome to the ITM Family. You can now access your batch portal.',
+        });
+        navigate('/dashboard', { replace: true });
+      }, 600);
     } catch (err) {
+      console.error('Unexpected registration error', err);
       setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
+
+  const handleResend = async () => {
+    setResending(true);
+    setResendMessage('');
+    const { error: resendError } = await resendConfirmation(confirmationSentTo);
+    setResending(false);
+    setResendMessage(resendError ?? 'Confirmation email sent again.');
+  };
+
+  // A signed-in user has nothing to do here (unless we are mid success animation).
+  if (!authLoading && user && lampOn && !isLoading) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const inputClass = "pl-10 bg-[#1a1a28] border-gray-700/50 text-gray-200 placeholder:text-gray-600 focus:border-amber-500/50 focus:ring-amber-500/20";
 
@@ -181,6 +193,8 @@ export default function Register() {
               <button
                 type="button"
                 onClick={() => setLampOn(!lampOn)}
+                aria-label={lampOn ? 'Turn lamp off and hide the registration form' : 'Turn lamp on and show the registration form'}
+                aria-pressed={lampOn}
                 className="group relative"
               >
                 <motion.div
@@ -216,11 +230,38 @@ export default function Register() {
                 className="overflow-hidden"
               >
                 <div className="p-6 pt-4">
-                  <form onSubmit={handleSubmit} className="space-y-3">
+                  {confirmationSentTo ? (
+                    <div role="status" className="space-y-4 text-center">
+                      <MailCheck className="mx-auto w-10 h-10 text-amber-400" />
+                      <h2 className="text-lg font-semibold text-amber-400">Check your email</h2>
+                      <p className="text-sm leading-6 text-gray-400">
+                        Your account has been created. We sent a confirmation link to{' '}
+                        <span className="font-medium text-gray-200 break-all">{confirmationSentTo}</span>.
+                        Open it to activate your account, then sign in.
+                      </p>
+                      <p className="text-xs text-gray-500">Can't find it? Check your spam folder.</p>
+                      {resendMessage && <p className="text-xs text-gray-300">{resendMessage}</p>}
+                      <div className="flex flex-col gap-2 pt-2">
+                        <Button asChild className="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white font-semibold">
+                          <Link to="/login">Go to sign in</Link>
+                        </Button>
+                        <button
+                          type="button"
+                          onClick={handleResend}
+                          disabled={resending}
+                          className="text-sm text-gray-400 hover:text-amber-400 transition-colors disabled:opacity-60"
+                        >
+                          {resending ? 'Sending…' : 'Resend confirmation email'}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                  <form onSubmit={handleSubmit} className="space-y-3" noValidate>
                     {error && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
+                        role="alert"
                         className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
                       >
                         <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -236,6 +277,7 @@ export default function Register() {
                         <Input
                           id="studentName"
                           type="text"
+                          autoComplete="name"
                           placeholder="Enter your full name"
                           value={formData.studentName}
                           onChange={(e) => handleChange('studentName', e.target.value)}
@@ -297,6 +339,8 @@ export default function Register() {
                         <Input
                           id="email"
                           type="email"
+                          autoComplete="email"
+                          inputMode="email"
                           placeholder="your.email@example.com"
                           value={formData.email}
                           onChange={(e) => handleChange('email', e.target.value)}
@@ -314,6 +358,8 @@ export default function Register() {
                         <Input
                           id="mobileNumber"
                           type="tel"
+                          autoComplete="tel-national"
+                          inputMode="numeric"
                           placeholder="10-digit mobile number"
                           value={formData.mobileNumber}
                           onChange={(e) => handleChange('mobileNumber', e.target.value.replace(/\D/g, '').slice(0, 10))}
@@ -340,7 +386,8 @@ export default function Register() {
                         <Input
                           id="password"
                           type={showPassword ? 'text' : 'password'}
-                          placeholder="At least 6 characters"
+                          autoComplete="new-password"
+                          placeholder={`At least ${MIN_PASSWORD_LENGTH} characters, letters and numbers`}
                           value={formData.password}
                           onChange={(e) => handleChange('password', e.target.value)}
                           required
@@ -349,6 +396,7 @@ export default function Register() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -364,6 +412,7 @@ export default function Register() {
                         <Input
                           id="confirmPassword"
                           type={showPassword ? 'text' : 'password'}
+                          autoComplete="new-password"
                           placeholder="Re-enter your password"
                           value={formData.confirmPassword}
                           onChange={(e) => handleChange('confirmPassword', e.target.value)}
@@ -416,6 +465,7 @@ export default function Register() {
                       </Link>
                     </div>
                   </form>
+                  )}
                 </div>
               </motion.div>
             )}

@@ -24,7 +24,7 @@ interface BatchMessage {
 }
 
 export default function Dashboard() {
-  const { user, studentInfo, isAdmin, isLoading } = useAuth();
+  const { user, studentInfo, isAdmin, isLoading, profileLoading, profileError } = useAuth();
   const navigate = useNavigate();
   const [batchMessages, setBatchMessages] = useState<BatchMessage[]>([]);
   const [loadingMessages, setLoadingMessages] = useState(true);
@@ -105,6 +105,13 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </motion.div>
+
+        {!profileLoading && (profileError || (!studentInfo && !isAdmin)) && (
+          <div role="alert" className="mb-8 rounded-lg border border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-900">
+            {profileError ??
+              'Your account is signed in, but no student record is linked to it yet. Please contact your batch administrator so they can link your registration number.'}
+          </div>
+        )}
 
         {/* Stats Cards */}
         <motion.div

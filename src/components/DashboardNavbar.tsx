@@ -11,7 +11,7 @@ export default function DashboardNavbar() {
 
   const handleLogout = async () => {
     await signOut();
-    navigate('/login');
+    navigate('/login', { replace: true, state: { message: 'You have been signed out.' } });
   };
 
   return (

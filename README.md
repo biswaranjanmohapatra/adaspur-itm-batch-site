@@ -1,73 +1,61 @@
-# Welcome to your Lovable project
+# B.Sc ITM 2021-2024 – Adaspur batch site
 
-## Project info
+Tribute site and student portal for the B.Sc ITM batches of Udayanath
+Autonomous College of Science & Technology, Adaspur.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Built with Vite, React, TypeScript, Tailwind CSS, shadcn/ui and Supabase
+(Auth + Postgres with row-level security).
 
-## How can I edit this code?
+## Getting started
 
-There are several ways of editing your application.
+Requires Node.js 18+.
 
-**Use Lovable**
+```bash
+npm install
+```
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+```bash
+cp .env.example .env
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Supabase Dashboard →
+Project Settings → API), then:
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The site runs at <http://localhost:8080>.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Scripts
 
-**Use GitHub Codespaces**
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Authentication
 
-## What technologies are used for this project?
+- Registration with registration number, name, mobile number, email, password
+- Email confirmation (with resend), login, logout, persistent sessions
+- Forgot password / reset password via emailed link
+- Protected `/dashboard` and admin-only `/admin`
 
-This project is built with:
+The student record and student role are created by a database trigger from
+the signup details, in the same transaction as the account, so registration
+works whether or not email confirmation is enabled.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Supabase project setup, dashboard settings and data migration are described in
+[docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Any static host works (Vercel, Netlify, Cloudflare Pages, …):
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Build command: `npm run build`, output directory: `dist`
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment settings
+- Configure SPA fallback so every path serves `index.html` (needed for `/reset-password`, `/auth/callback`, …)
+- Add the deployed domain to Supabase → Authentication → URL Configuration

@@ -44,7 +44,7 @@ interface BatchMessage {
 }
 
 export default function Admin() {
-  const { user, isAdmin, isLoading } = useAuth();
+  const { user, isAdmin, isLoading, profileLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   
@@ -60,7 +60,7 @@ export default function Admin() {
   });
 
   useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading && !profileLoading) {
       if (!user) {
         navigate('/login');
       } else if (!isAdmin) {
@@ -72,7 +72,7 @@ export default function Admin() {
         navigate('/dashboard');
       }
     }
-  }, [user, isAdmin, isLoading, navigate]);
+  }, [user, isAdmin, isLoading, profileLoading, navigate]);
 
   useEffect(() => {
     if (isAdmin) {

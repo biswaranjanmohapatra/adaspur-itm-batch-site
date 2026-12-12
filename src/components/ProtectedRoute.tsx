@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
@@ -9,11 +9,13 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ children, requireAdmin = false }: ProtectedRouteProps) {
-  const { user, isAdmin, isLoading } = useAuth();
+  const { user, isAdmin, isLoading, profileLoading } = useAuth();
+  const location = useLocation();
 
-  if (isLoading) {
+  // Wait for the persisted session, and for roles when the route needs them.
+  if (isLoading || (requireAdmin && user && profileLoading)) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-cream via-cream-dark to-cream flex items-center justify-center">
+      <div role="status" aria-label="Loading" className="min-h-screen bg-gradient-to-br from-cream via-cream-dark to-cream flex items-center justify-center">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
@@ -25,7 +27,7 @@ export default function ProtectedRoute({ children, requireAdmin = false }: Prote
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
 
   if (requireAdmin && !isAdmin) {
