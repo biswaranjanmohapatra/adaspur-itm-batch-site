@@ -18,6 +18,8 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
     "strict": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
