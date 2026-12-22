@@ -6,12 +6,11 @@ applied with the Supabase CLI.
 
 ## 1. Back up the current project first
 
-The site was previously connected to the Lovable Cloud project
-`kvqcmjvbtkonpgkrloyh` (URL `https://kvqcmjvbtkonpgkrloyh.lovable.cloud`).
-Before changing anything:
+The site was previously connected to the hosted database project
+`kvqcmjvbtkonpgkrloyh`. Before changing anything:
 
-1. Open that project's SQL editor (in Lovable Cloud: *Cloud → Database*, or the
-   Supabase dashboard if you have access).
+1. Open that project's SQL editor (in its hosting dashboard, or the Supabase
+   dashboard if you have access).
 2. Run the read-only queries in `supabase/backup/export_existing_data.sql` one
    at a time and download each result as CSV. Keep the CSVs private (they
    contain student emails and mobile numbers).

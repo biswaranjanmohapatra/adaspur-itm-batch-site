@@ -4,9 +4,9 @@
 -- every statement is idempotent, nothing is dropped except obsolete policies,
 -- and no rows are deleted or modified.
 --
--- This supersedes drizzle/migrations/0000_reliable_student_signup_and_api_grants.sql,
--- which was only applied through Lovable's own migration tool and was therefore
--- missing from a standard `supabase db push`.
+-- This supersedes the earlier drizzle migration
+-- 0000_reliable_student_signup_and_api_grants.sql, which was applied outside the
+-- Supabase CLI and was therefore missing from a standard `supabase db push`.
 
 -- ---------------------------------------------------------------------------
 -- 1. Create the student record + student role atomically with the auth user.
