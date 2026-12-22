@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Crown, Sparkles, X, Users, Award, Terminal, Star } from 'lucide-react';
+import { User, Crown, Sparkles, X, Users, Award, Terminal, Star, Linkedin } from 'lucide-react';
 import type { Student } from '@/data/students';
 
 interface StudentCardProps {
@@ -200,6 +200,20 @@ export default function StudentCard({ student, index, featured, batchYears = "20
                 <Star className="w-3 h-3" fill="currentColor" />
                 <span className="text-xs">ITM {batchYears}</span>
               </div>
+
+              {student.linkedin && (
+                <a
+                  href={student.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#0A66C2] px-3 py-1 text-xs font-semibold text-white hover:bg-[#004182]"
+                  aria-label={`${student.name} on LinkedIn`}
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                  LinkedIn
+                </a>
+              )}
             </div>
           </div>
         </motion.div>
@@ -309,6 +323,18 @@ export default function StudentCard({ student, index, featured, batchYears = "20
                   <p className="text-muted-foreground text-sm italic border-l-2 border-secondary pl-3">
                     "{student.bio}"
                   </p>
+                )}
+
+                {student.linkedin && (
+                  <a
+                    href={student.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0A66C2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#004182]"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    View LinkedIn profile
+                  </a>
                 )}
               </div>
             </motion.div>

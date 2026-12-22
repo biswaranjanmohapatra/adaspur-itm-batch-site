@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -8,6 +9,8 @@ import { batches } from '@/data/students';
 import StudentCard from '@/components/StudentCard';
 import DashboardNavbar from '@/components/DashboardNavbar';
 import BatchMemoriesGallery from '@/components/BatchMemoriesGallery';
+import MyProfileCard from '@/components/MyProfileCard';
+import { fetchBatchProfiles, mergeBatchStudents } from '@/lib/studentProfiles';
 import { 
   Users, 
   MessageSquare, 
@@ -41,6 +44,20 @@ export default function Dashboard() {
     }
   }, [studentInfo, isAdmin]);
 
+  const batchId = studentInfo?.batch_id ?? '';
+  const profilesQuery = useQuery({
+    queryKey: ['batch-profiles', batchId],
+    queryFn: () => fetchBatchProfiles(batchId),
+    enabled: !!user && !!batchId,
+    staleTime: 60_000,
+  });
+
+  const currentBatch = batches.find(b => b.id === batchId);
+  const batchStudents = useMemo(
+    () => mergeBatchStudents(currentBatch?.students ?? [], profilesQuery.data ?? []),
+    [currentBatch, profilesQuery.data],
+  );
+
   const fetchBatchMessages = async () => {
     setLoadingMessages(true);
     const { data, error } = await supabase
@@ -68,10 +85,6 @@ export default function Dashboard() {
   }
 
   if (!user) return null;
-
-  // Get batch data for the student
-  const currentBatch = batches.find(b => b.id === studentInfo?.batch_id);
-  const batchStudents = currentBatch?.students || [];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-cream via-cream-dark to-cream">
@@ -157,6 +170,18 @@ export default function Dashboard() {
           </Card>
         </motion.div>
 
+        {/* My Profile */}
+        {studentInfo && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="mb-8"
+          >
+            <MyProfileCard />
+          </motion.div>
+        )}
+
         {/* Batch Messages */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -229,11 +254,16 @@ export default function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
+              {profilesQuery.isError && (
+                <p role="alert" className="mb-4 text-sm text-amber-700">
+                  Could not load the latest registered students. Showing the saved batch list.
+                </p>
+              )}
               {batchStudents.length > 0 ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                   {batchStudents.map((student, index) => (
                     <StudentCard
-                      key={student.id}
+                      key={student.rollNo}
                       student={student}
                       index={index}
                       batchYears={currentBatch?.years}
@@ -243,7 +273,7 @@ export default function Dashboard() {
               ) : (
                 <div className="text-center py-8 text-muted-foreground">
                   <Users className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>No student data available for your batch yet</p>
+                  <p>{profilesQuery.isLoading ? 'Loading your batch mates…' : 'No students from your batch have registered yet'}</p>
                 </div>
               )}
             </CardContent>
