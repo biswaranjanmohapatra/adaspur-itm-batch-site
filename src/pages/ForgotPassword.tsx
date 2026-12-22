@@ -1,11 +1,12 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, KeyRound, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle, KeyRound, Loader2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { getAuthErrorMessage } from '@/lib/authErrors';
+import { EMAIL_PATTERN } from '@/lib/passwordPolicy';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -16,9 +17,13 @@ export default function ForgotPassword() {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     setLoading(true);
     try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       if (resetError) {
@@ -41,13 +46,13 @@ export default function ForgotPassword() {
         </div>
         <h1 className="text-2xl font-semibold text-amber-400">Reset your password</h1>
         {sent ? (
-          <p className="mt-3 text-sm leading-6 text-gray-400">
+          <p role="status" className="mt-3 text-sm leading-6 text-gray-400">
             If an account exists for that email, a password reset link will arrive shortly. Check your inbox and spam folder.
           </p>
         ) : (
           <>
             <p className="mt-2 text-sm leading-6 text-gray-400">Enter the email address used for your student account.</p>
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
               {error && <p role="alert" className="rounded-md border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
               <div className="space-y-2">
                 <Label htmlFor="reset-email" className="text-gray-300">Email address</Label>
@@ -57,7 +62,7 @@ export default function ForgotPassword() {
                 </div>
               </div>
               <Button type="submit" disabled={loading} className="w-full bg-amber-500 text-gray-950 hover:bg-amber-400">
-                {loading ? 'Sending…' : 'Send reset link'}
+                {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />Sending…</> : 'Send reset link'}
               </Button>
             </form>
           </>

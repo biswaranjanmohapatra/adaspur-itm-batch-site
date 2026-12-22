@@ -1,0 +1,387 @@
+[
+  {
+    "slug": "java-dsa-two-pointer-drill",
+    "category": "Java & DSA Practice",
+    "title": "Two-Pointer Pattern Drill in Java",
+    "objective": "Recognise when two pointers beat brute force and code it cleanly in Java under interview conditions.",
+    "prompt": "Act as a strict but friendly DSA interviewer for an MCA campus placement. Teach me the two-pointer pattern using Java.\n\n1. Explain in under 150 words when two pointers apply (sorted arrays, pair sums, partitioning, removing duplicates) and when they do not.\n2. Give me 3 problems of increasing difficulty (easy, medium, medium-hard). Show only the problem statement and one example for each, not the solution.\n3. After I paste my Java code for each problem, review it for correctness, edge cases (empty array, duplicates, negative numbers, overflow), time and space complexity, and naming. Give me a score out of 10.\n4. If my approach is brute force, give me a hint first and only show the optimal code if I ask for it.\n5. Finish with a 5-line cheat sheet I can revise before interviews.\n\nStart with step 1 and wait for my answers before moving on."
+  },
+  {
+    "slug": "java-dsa-recursion-to-dp",
+    "category": "Java & DSA Practice",
+    "title": "From Recursion to Dynamic Programming",
+    "objective": "Convert a brute-force recursive solution into memoization and then tabulation, step by step.",
+    "prompt": "I am preparing for product-company interviews and I struggle to turn recursion into DP. Use the problem \"Minimum cost climbing stairs\" (or a similar 1D DP problem of your choice) and coach me through the full journey in Java:\n\n1. Ask me to write the plain recursive solution first. Review it.\n2. Ask me to draw the recursion tree for n = 5 in text and point out the overlapping subproblems.\n3. Guide me to add memoization with an int[] dp array. Explain why the time complexity changes.\n4. Guide me to convert it to bottom-up tabulation, then space-optimise it to O(1).\n5. Give me 2 follow-up problems (one 1D DP, one 2D grid DP) and ask me to apply the same 4 steps on my own.\n\nAt every step, ask me to write the code myself. Do not reveal full solutions unless I type \"show solution\"."
+  },
+  {
+    "slug": "java-dsa-hashmap-patterns",
+    "category": "Java & DSA Practice",
+    "title": "HashMap Patterns Every Interviewer Expects",
+    "objective": "Master frequency counting, prefix sums and complement lookups with Java HashMap.",
+    "prompt": "Teach me the 4 most common HashMap patterns asked in Indian service and product company interviews: frequency counting, complement lookup (Two Sum), prefix sum with map (subarray sum equals K), and grouping by key (group anagrams).\n\nFor each pattern:\n- Explain the idea in 3 to 4 lines.\n- Show a minimal Java template using HashMap / getOrDefault / merge.\n- Give me one practice problem with its LeetCode name, and ask me to solve it before you show anything else.\n\nAfter I submit each solution, check it, tell me the time and space complexity, and point out Java-specific mistakes (autoboxing cost, using == on Integer objects, ConcurrentModificationException, and so on).\n\nEnd with a mixed quiz of 5 short problem statements where I only have to say which pattern applies and why."
+  },
+  {
+    "slug": "java-dsa-binary-search-on-answer",
+    "category": "Java & DSA Practice",
+    "title": "Binary Search on the Answer",
+    "objective": "Learn to spot monotonic search spaces and write a bug-free binary search template.",
+    "prompt": "Explain \"binary search on the answer\" as Striver teaches it in the A2Z sheet, but in your own words and in Java.\n\n1. Give me a single reusable Java template for finding the minimum value that satisfies a condition, and explain how to avoid infinite loops and off-by-one errors (low <= high vs low < high, mid = low + (high - low) / 2).\n2. Walk through \"Koko Eating Bananas\" by asking me guiding questions: what is the search space, what is the predicate, why is it monotonic?\n3. Then let me solve \"Capacity to Ship Packages Within D Days\" alone. Review my code.\n4. Give me 3 more problem names that use the same idea (for example aggressive cows, book allocation, split array largest sum) with one-line hints.\n\nKeep explanations short and interactive. Wait for my reply after each step."
+  },
+  {
+    "slug": "java-dsa-mock-coding-round",
+    "category": "Java & DSA Practice",
+    "title": "45-Minute Mock Coding Round",
+    "objective": "Simulate a real online coding round with time pressure, follow-ups and honest feedback.",
+    "prompt": "Run a realistic 45-minute mock coding interview for an SDE-1 role at a product company hiring MCA freshers.\n\nRules:\n- Give me one medium problem (arrays, strings, or linked lists). Do not tell me the topic name.\n- First ask me to explain my approach and its complexity before I write code. Push back if it is not optimal.\n- Let me write Java code. Ask me to dry run it on a test case you choose, including an edge case.\n- Ask 2 follow-up questions an interviewer would ask (for example: what if the input is a stream, what if memory is limited).\n- At the end, give me a hiring-style scorecard: problem solving, coding, communication, testing, each rated Strong Hire / Hire / No Hire with one line of evidence, plus 3 concrete things to improve.\n\nStay in character as the interviewer until I type \"end interview\"."
+  },
+  {
+    "slug": "js-event-loop-explained",
+    "category": "JavaScript Development",
+    "title": "Master the JavaScript Event Loop",
+    "objective": "Predict the output order of sync code, promises, and timers with confidence.",
+    "prompt": "Teach me the JavaScript event loop the way a senior frontend engineer would explain it to a junior.\n\n1. Explain the call stack, Web APIs, the macrotask queue, and the microtask queue in simple words with a small text diagram.\n2. Give me 5 code snippets of increasing difficulty mixing console.log, setTimeout, Promise.then, async/await and queueMicrotask. For each, ask me to predict the exact output order before you reveal it.\n3. After each answer, explain why I was right or wrong, step by step.\n4. Finish with 3 real bugs caused by misunderstanding the event loop (for example a stale state update or a blocked UI) and how to fix them.\n\nThis is a common interview topic for frontend and full-stack roles, so include the one-line answer I should give if an interviewer asks \"What is the event loop?\"."
+  },
+  {
+    "slug": "js-build-debounce-throttle",
+    "category": "JavaScript Development",
+    "title": "Build Debounce and Throttle From Scratch",
+    "objective": "Implement two classic interview utilities and understand closures and timers deeply.",
+    "prompt": "I want to implement debounce and throttle in vanilla JavaScript without any libraries.\n\n1. Explain the difference between debounce and throttle with a real example each (search box, scroll handler).\n2. Ask me to write debounce(fn, delay) myself. Review my code for: correct use of closures, preserving `this` and arguments, clearing timers, and returning a function.\n3. Then extend it: add a leading-edge option and a cancel() method. Guide me with hints rather than full code.\n4. Repeat the same process for throttle.\n5. Give me a tiny HTML page with an input and a scroll area that logs how many times the raw handler vs the debounced/throttled handler runs, so I can test my code in the browser.\n\nFinish with the 3 follow-up questions interviewers usually ask about this topic and short model answers."
+  },
+  {
+    "slug": "js-async-fetch-error-handling",
+    "category": "JavaScript Development",
+    "title": "Robust API Calls with async/await",
+    "objective": "Write production-quality fetch logic with loading states, errors, retries and cancellation.",
+    "prompt": "Help me write production-quality API calling code in modern JavaScript.\n\nBuild it up in stages and make me write each stage before you show yours:\n1. A basic async function that fetches JSON from https://jsonplaceholder.typicode.com/posts and handles non-2xx responses (fetch does not throw on 404!).\n2. Add a timeout using AbortController.\n3. Add retry with exponential backoff for network errors and 5xx responses only.\n4. Run 3 requests in parallel with Promise.all, then explain when to use Promise.allSettled instead.\n5. Show how this would look as a reusable helper used by a UI that shows loading, success and error states.\n\nFor each stage, review my code, point out bugs, and explain the concept in 2 to 3 lines. End with a checklist of 6 things every API call in a real project should handle."
+  },
+  {
+    "slug": "js-array-methods-katas",
+    "category": "JavaScript Development",
+    "title": "Array Method Katas: map, filter, reduce",
+    "objective": "Become fluent with functional array methods used in every JavaScript codebase.",
+    "prompt": "Give me 8 short coding katas that build fluency with JavaScript array methods: map, filter, reduce, find, some, every, flatMap, and sort with a comparator.\n\nUse one realistic dataset for all katas: an array of 10 student objects with name, branch, cgpa, skills (array of strings) and placed (boolean). Generate the dataset first.\n\nKata examples: average CGPA of placed students, group students by branch with reduce, list unique skills, top 3 by CGPA without mutating the original array.\n\nFor each kata:\n- Give the task only.\n- Wait for my one-line or short solution.\n- Review it for correctness, readability and mutation mistakes, then show an idiomatic alternative if mine can be improved.\n\nAt the end, explain the time complexity of chaining several array methods and when a simple for loop is the better choice."
+  },
+  {
+    "slug": "js-dom-mini-project",
+    "category": "JavaScript Development",
+    "title": "Vanilla JS Mini Project: Expense Tracker",
+    "objective": "Practise DOM manipulation, events and localStorage by building a small working app.",
+    "prompt": "Guide me to build a small expense tracker in plain HTML, CSS and JavaScript (no frameworks), as if you were my mentor during an internship.\n\nFeatures: add an expense (title, amount, category, date), list expenses, delete an expense, filter by category, show the total, and persist everything in localStorage.\n\nHow to guide me:\n1. First help me plan the data structure and the functions I need (render, add, remove, save, load).\n2. Then give me one small task at a time. After I paste my code, review it and point out issues such as innerHTML injection risks, missing input validation, and event listeners added repeatedly.\n3. Teach event delegation when we implement delete.\n4. At the end, suggest 3 improvements I can add on my own (monthly chart, CSV export, edit expense) and how to present this project on my resume in one strong bullet point."
+  },
+  {
+    "slug": "react-hooks-deep-dive",
+    "category": "React Development",
+    "title": "useState, useEffect and useRef Deep Dive",
+    "objective": "Avoid the most common hook bugs: stale closures, missing dependencies and infinite loops.",
+    "prompt": "Act as a senior React developer reviewing my understanding of hooks.\n\n1. Show me 5 short buggy React components, one at a time. Each should contain one classic mistake: a stale closure in setInterval, a missing useEffect dependency, an infinite render loop, mutating state directly, and using useEffect where a derived value is enough.\n2. For each component, ask me to find and fix the bug before you explain it.\n3. After each, explain the rule behind the fix in 2 to 3 lines.\n4. Then explain when to reach for useRef vs useState, and useMemo/useCallback vs not memoizing at all.\n\nFinish with a one-page \"hooks rules\" cheat sheet and 3 interview questions about hooks with crisp model answers."
+  },
+  {
+    "slug": "react-custom-hook-data-fetching",
+    "category": "React Development",
+    "title": "Build a Reusable useFetch Hook",
+    "objective": "Design a custom hook with loading, error and cancellation, and learn when to use a library instead.",
+    "prompt": "Help me build a custom React hook called useFetch(url) step by step.\n\nRequirements: return { data, error, isLoading, refetch }, cancel the request when the component unmounts or the url changes (AbortController), ignore out-of-order responses, and avoid setting state after unmount.\n\nProcess:\n1. Ask me to write a first version. Review it.\n2. Show me a race-condition scenario (fast typing in a search box) and ask me to fix it.\n3. Add a simple in-memory cache keyed by url.\n4. Then compare my hook with TanStack Query: what would it give me for free (caching, retries, background refetch, deduplication)?\n5. Give me a small demo component that uses the hook with a loading skeleton and an error state with a retry button.\n\nKeep the code in plain JavaScript (JSX), not TypeScript."
+  },
+  {
+    "slug": "react-performance-audit",
+    "category": "React Development",
+    "title": "React Performance Audit",
+    "objective": "Find and fix unnecessary re-renders and slow lists in a React app.",
+    "prompt": "Teach me how to audit and improve React performance like a professional.\n\n1. Explain what causes a component to re-render, in 5 bullet points.\n2. Show me how to use React DevTools Profiler to find slow components (what to click, what the flame graph means).\n3. Give me a sample component tree with a parent holding a search input and a list of 2,000 items that re-renders on every keystroke. Ask me to propose fixes.\n4. Review my fixes and explain the trade-offs of React.memo, useMemo, useCallback, moving state down, useDeferredValue, and list virtualization.\n5. Give me a checklist I can apply to my own projects before deploying.\n\nUse plain JavaScript (JSX). Keep each explanation short and practical."
+  },
+  {
+    "slug": "react-forms-validation",
+    "category": "React Development",
+    "title": "Accessible Forms with Validation in React",
+    "objective": "Build forms with clear validation, good UX and accessibility, as real products need.",
+    "prompt": "Guide me to build a student registration form in React with: name, email, phone (10-digit Indian mobile), password with strength rules, confirm password, and a branch dropdown.\n\nTeach me in this order, asking me to code each part first:\n1. A controlled-input version with useState and manual validation on submit.\n2. Showing field-level errors only after a field is touched, and disabling submit while submitting.\n3. Accessibility: label/htmlFor, aria-invalid, aria-describedby for error text, focus moving to the first invalid field.\n4. Refactor using react-hook-form with a zod schema and compare the code size and re-renders.\n5. Common security mistakes: trusting client-side validation only, logging passwords, exposing API keys.\n\nReview my code at each step and suggest improvements. Use JavaScript (JSX)."
+  },
+  {
+    "slug": "react-project-architecture",
+    "category": "React Development",
+    "title": "Structure a Real React Project",
+    "objective": "Organise folders, state, routing and API calls the way production teams do.",
+    "prompt": "I have built small React apps but my projects get messy. Act as a tech lead and help me design the architecture for a medium-sized app: a placement preparation portal with authentication, a dashboard, a problem tracker, and a profile page.\n\nCover:\n1. A folder structure (feature-based vs type-based) with reasons.\n2. Routing with protected routes using React Router.\n3. Where state should live: local state, context, a server-state library, URL params.\n4. An API layer pattern so components never call fetch directly.\n5. Environment variables and secrets: what can and cannot go into a Vite frontend.\n6. Error boundaries, loading states and a 404 page.\n\nAsk me about my current project first, then tailor the advice to it. End with a refactoring plan of 5 small steps I can do this week."
+  },
+  {
+    "slug": "sql-joins-practice",
+    "category": "SQL Practice",
+    "title": "SQL Joins Practice on a Placement Database",
+    "objective": "Write INNER, LEFT, SELF and anti joins correctly on realistic tables.",
+    "prompt": "Create a small placement database for SQL practice with these tables: students(id, name, branch, cgpa, batch_year), companies(id, name, package_lpa, type), applications(student_id, company_id, status, applied_on). Give me the CREATE TABLE and INSERT statements (about 10 students, 5 companies, 20 applications) that work in PostgreSQL and MySQL.\n\nThen give me 8 questions of increasing difficulty, one at a time:\n- students with their applied companies (INNER JOIN)\n- students who never applied anywhere (LEFT JOIN / NOT EXISTS)\n- companies with zero selections\n- students who applied to more than 2 companies\n- the highest package offered to each student\n- pairs of students from the same branch (SELF JOIN)\n\nWait for my query each time, check it, explain any mistakes, and show an alternative way to write it. End with a summary of when to use JOIN vs EXISTS vs IN."
+  },
+  {
+    "slug": "sql-window-functions",
+    "category": "SQL Practice",
+    "title": "Window Functions: RANK, ROW_NUMBER and LAG",
+    "objective": "Solve top-N per group and running-total questions that interviewers love.",
+    "prompt": "Teach me SQL window functions with an interview focus.\n\n1. Explain OVER, PARTITION BY and ORDER BY in window functions in under 120 words.\n2. Using an employees(id, name, department, salary, joined_on) table (generate 12 sample rows), ask me to write queries for:\n   - the second highest salary in each department (compare RANK, DENSE_RANK and ROW_NUMBER results)\n   - a running total of salaries by joining date\n   - the salary difference from the previous hire in the same department (LAG)\n   - the top 2 earners per department\n3. After each query I write, show the expected output table and explain mistakes.\n4. Show how the \"Nth highest salary\" question can be solved without window functions too.\n\nEnd with 3 classic interview SQL questions for me to solve on my own, with answers hidden until I ask."
+  },
+  {
+    "slug": "sql-group-by-having",
+    "category": "SQL Practice",
+    "title": "GROUP BY, HAVING and Aggregation Traps",
+    "objective": "Avoid the common mistakes freshers make with aggregation and NULLs.",
+    "prompt": "Give me a focused SQL practice session on aggregation.\n\nUse an orders(order_id, customer_id, city, amount, order_date, status) table. Generate 15 sample rows including some NULL amounts and cancelled orders.\n\nAsk me these, one at a time, and check my answers:\n1. Total and average order amount per city.\n2. Cities with more than 3 orders (HAVING vs WHERE).\n3. Customers whose total spend is above the overall average.\n4. Monthly revenue for delivered orders only.\n5. Why COUNT(*), COUNT(amount) and COUNT(DISTINCT customer_id) give different numbers.\n\nAfter each answer, point out traps such as selecting non-grouped columns, AVG ignoring NULLs, and filtering aggregates in WHERE. Finish with the logical order of execution of a SELECT statement and a mnemonic to remember it."
+  },
+  {
+    "slug": "sql-design-normalize",
+    "category": "SQL Practice",
+    "title": "Design and Normalize a Schema",
+    "objective": "Turn a messy requirement into a normalised schema with keys and constraints.",
+    "prompt": "Act as a database design interviewer. Give me a requirement for a small college library system (members, books, copies, borrowing, fines).\n\n1. Ask me to list the entities, attributes and relationships with cardinalities.\n2. Ask me to write CREATE TABLE statements with primary keys, foreign keys, NOT NULL, UNIQUE and CHECK constraints.\n3. Show me an unnormalised table with repeating groups and ask me to normalise it to 1NF, 2NF and 3NF, explaining each step.\n4. Ask me to write 3 queries on my schema (overdue books, most borrowed book, members with unpaid fines).\n5. Discuss indexes: which columns I should index and why.\n\nReview everything I write and correct me clearly. End with 5 one-line DBMS viva questions on normalization with answers."
+  },
+  {
+    "slug": "sql-interview-mixed-set",
+    "category": "SQL Practice",
+    "title": "Mixed SQL Interview Set (Timed)",
+    "objective": "Practise a realistic set of SQL questions under a time limit.",
+    "prompt": "Run a 30-minute timed SQL round like the ones in service-company and analyst interviews.\n\nGive me a single schema with 3 related tables (choose an e-commerce or hospital domain) with sample data. Then give me 6 questions mixing joins, subqueries, GROUP BY, window functions, string/date functions and CASE WHEN.\n\nRules:\n- Show all 6 questions at once with a suggested time for each.\n- I will answer them in order. Do not hint unless I type \"hint\".\n- After I submit all answers, grade each one (correct / partially correct / wrong), show a correct query, and explain the key idea.\n- Give me an overall score and the 2 SQL topics I should revise next, with one resource suggestion for each.\n\nStart by showing the schema and sample data."
+  },
+  {
+    "slug": "oop-four-pillars-java",
+    "category": "Core Java & OOP",
+    "title": "The Four Pillars of OOP with Real Java Code",
+    "objective": "Explain encapsulation, inheritance, polymorphism and abstraction with code, not definitions.",
+    "prompt": "Interviewers often say \"Explain OOP with a real example\" and I give textbook definitions. Fix that.\n\n1. Design a small Java domain with me: a payment system with UPI, card and net-banking payments.\n2. Use it to demonstrate each pillar with code: encapsulation (private fields, validation in setters), inheritance, runtime polymorphism (method overriding), compile-time polymorphism (overloading), and abstraction (abstract class vs interface).\n3. After each pillar, ask me a tricky question (for example: can we override static methods? Why are fields not polymorphic?) and evaluate my answer.\n4. Show me how to explain all four pillars in a 60-second spoken answer using this example.\n\nEnd with 5 rapid-fire OOP questions asked in TCS, Infosys and Accenture interviews, with model answers."
+  },
+  {
+    "slug": "java-collections-internals",
+    "category": "Core Java & OOP",
+    "title": "Java Collections Internals",
+    "objective": "Understand how ArrayList, HashMap and HashSet work inside and answer internals questions.",
+    "prompt": "Explain Java Collections internals for interview preparation:\n\n1. ArrayList: how it grows, the amortised cost of add, and when to use LinkedList instead.\n2. HashMap: hashing, buckets, collision handling, treeification in Java 8, load factor and resizing. Include a text diagram.\n3. Why equals() and hashCode() must be overridden together. Ask me to write both for a Student class and review them.\n4. HashSet vs TreeSet vs LinkedHashSet, and HashMap vs Hashtable vs ConcurrentHashMap.\n5. Fail-fast vs fail-safe iterators, with a ConcurrentModificationException example.\n\nAfter each section, ask me one interview-style question and grade my answer. Finish with a comparison table of the main collections (ordering, nulls allowed, thread safety, typical complexity)."
+  },
+  {
+    "slug": "java-exceptions-best-practices",
+    "category": "Core Java & OOP",
+    "title": "Exception Handling Done Right",
+    "objective": "Use checked and unchecked exceptions, try-with-resources and custom exceptions correctly.",
+    "prompt": "Teach me Java exception handling with a focus on writing clean code and answering interview questions.\n\n1. Explain the exception hierarchy (Throwable, Error, Exception, RuntimeException) with a small diagram.\n2. Checked vs unchecked exceptions: when should a method throw each? Give real examples.\n3. Show me 4 bad snippets (empty catch block, catching Exception everywhere, losing the original cause, returning from finally) and ask me to fix each.\n4. Teach try-with-resources by having me rewrite a file-reading method that uses finally.\n5. Ask me to design a custom exception for a bank withdrawal (InsufficientBalanceException) and review my design.\n\nEnd with the 6 most asked exception-handling interview questions with short answers, including \"final vs finally vs finalize\"."
+  },
+  {
+    "slug": "java-multithreading-basics",
+    "category": "Core Java & OOP",
+    "title": "Multithreading Basics Without the Fear",
+    "objective": "Understand threads, synchronization and the executor framework well enough for interviews.",
+    "prompt": "Multithreading scares me. Teach it to me gently with Java examples.\n\n1. Thread vs Runnable vs Callable: show minimal examples of each.\n2. Show a race condition with two threads incrementing a shared counter, and ask me to predict the output. Then fix it with synchronized, then with AtomicInteger, and explain the difference.\n3. Explain deadlock with a small code example and ask me how to prevent it.\n4. Introduce ExecutorService and CompletableFuture with a practical example: fetching 3 pieces of data in parallel and combining the results.\n5. Explain volatile and the happens-before relationship in simple terms.\n\nAfter each step, ask me one question to check my understanding. Finish with a list of 8 multithreading interview questions ranked by how often they are asked."
+  },
+  {
+    "slug": "java-solid-design-principles",
+    "category": "Core Java & OOP",
+    "title": "SOLID Principles by Refactoring Code",
+    "objective": "Learn SOLID by refactoring a badly designed Java class, not by memorising definitions.",
+    "prompt": "Give me a single badly designed Java class of about 60 lines: a ReportGenerator that fetches data from a database, formats it as PDF or Excel using if-else, emails it, and logs everything.\n\nThen coach me through refactoring it, one SOLID principle at a time:\n- S: split responsibilities\n- O: add a new report format without modifying existing code\n- L: show a subclass that breaks substitutability and fix it\n- I: split a fat interface\n- D: inject dependencies through the constructor\n\nFor each principle, ask me to describe the change and write the code first, then review it. Finish by showing the final class diagram in text, plus a 45-second answer I can give when asked \"What are SOLID principles?\" in an interview."
+  },
+  {
+    "slug": "dbms-transactions-acid",
+    "category": "DBMS, OS & Computer Networks",
+    "title": "DBMS: Transactions, ACID and Isolation Levels",
+    "objective": "Explain ACID properties and isolation anomalies with concrete examples.",
+    "prompt": "Teach me DBMS transactions for placement interviews.\n\n1. Explain each ACID property with a bank transfer example.\n2. Explain dirty reads, non-repeatable reads and phantom reads with a two-transaction timeline for each.\n3. Map the 4 isolation levels to the anomalies they prevent in a table.\n4. Explain locking vs MVCC at a high level and what PostgreSQL/MySQL use by default.\n5. Explain conflict serializability with a small schedule and ask me to check whether a given schedule is serializable using a precedence graph.\n\nAfter each topic, ask me one viva-style question and correct my answer. End with 10 rapid-fire DBMS questions (keys, normalization, indexing, transactions) with one-line answers for revision."
+  },
+  {
+    "slug": "os-process-thread-scheduling",
+    "category": "DBMS, OS & Computer Networks",
+    "title": "OS: Processes, Threads and CPU Scheduling",
+    "objective": "Solve scheduling numericals and explain process concepts clearly.",
+    "prompt": "Help me prepare Operating Systems for MCA placements and technical interviews.\n\n1. Process vs thread vs program, the process states diagram, and what a context switch costs.\n2. Give me a set of 4 processes with arrival and burst times. Ask me to compute waiting time and turnaround time for FCFS, SJF (non-preemptive), SRTF and Round Robin (quantum 2) using Gantt charts in text. Check my answers.\n3. Explain starvation and aging, and which algorithms suffer from it.\n4. Explain the producer-consumer problem with semaphores in pseudocode.\n5. Explain the 4 necessary conditions for deadlock and the Banker's algorithm with one small example I solve myself.\n\nKeep explanations exam-focused and concise. End with 8 commonly asked OS interview questions with model answers."
+  },
+  {
+    "slug": "os-memory-management",
+    "category": "DBMS, OS & Computer Networks",
+    "title": "OS: Memory Management and Paging",
+    "objective": "Understand paging, virtual memory and page replacement, including numericals.",
+    "prompt": "Teach me memory management in operating systems with a mix of theory and numericals.\n\n1. Logical vs physical addresses, paging vs segmentation, and internal vs external fragmentation.\n2. A paging numerical: given page size and logical address size, compute the number of pages, the page table size and the address split. Let me solve it first.\n3. TLB: explain the effective memory access time formula and give me one numerical.\n4. Page replacement: give me a reference string and 3 frames, and ask me to count page faults for FIFO, LRU and Optimal. Then explain Belady's anomaly with an example.\n5. Thrashing: what it is and how working sets help.\n\nCheck each answer I give and explain mistakes step by step. Finish with a one-page summary I can revise the night before an exam or interview."
+  },
+  {
+    "slug": "cn-what-happens-url",
+    "category": "DBMS, OS & Computer Networks",
+    "title": "CN: What Happens When You Type a URL?",
+    "objective": "Give a structured, layer-by-layer answer to the most famous networking interview question.",
+    "prompt": "\"What happens when you type google.com in the browser and press Enter?\" is asked in almost every interview. Help me build an excellent answer.\n\n1. Walk through the steps: URL parsing, browser cache, DNS resolution (recursive vs iterative), TCP three-way handshake, TLS handshake, HTTP request/response, rendering.\n2. Map each step to the OSI and TCP/IP layers.\n3. Ask me questions in between: why does DNS use UDP? What is the difference between HTTP/1.1, HTTP/2 and HTTP/3? What do ARP and DHCP do on a local network?\n4. Help me prepare a 2-minute spoken version and a 30-second short version of the answer.\n5. Give me 8 follow-up questions interviewers ask on this topic (TCP vs UDP, ports, status codes, cookies vs sessions, CDN) with crisp answers.\n\nEvaluate my answers honestly and help me sound structured, not memorised."
+  },
+  {
+    "slug": "cn-subnetting-practice",
+    "category": "DBMS, OS & Computer Networks",
+    "title": "CN: Subnetting and IP Addressing Practice",
+    "objective": "Solve subnetting questions quickly and accurately for aptitude and technical rounds.",
+    "prompt": "Teach me IP addressing and subnetting for placement exams.\n\n1. Explain IPv4 classes, private IP ranges, CIDR notation and the subnet mask in simple terms.\n2. Teach me a quick method to find the network address, broadcast address and number of usable hosts for any CIDR block.\n3. Give me 6 practice questions of increasing difficulty (for example: 192.168.10.77/27, splitting a /24 into 6 subnets, VLSM for departments of different sizes). Let me answer each one before you show the solution.\n4. Explain IPv6 basics and why NAT exists.\n\nCheck my answers and show the binary working only when I get one wrong. End with a shortcut table for /24 to /30 (block size, hosts, mask)."
+  },
+  {
+    "slug": "aptitude-percentages-profit",
+    "category": "Aptitude & Reasoning",
+    "title": "Quantitative Aptitude: Percentages, Profit and Loss",
+    "objective": "Build speed on high-frequency quant topics used in TCS NQT, Infosys and AMCAT tests.",
+    "prompt": "Act as my aptitude trainer for campus placement tests (TCS NQT, Infosys, Wipro, AMCAT).\n\n1. Teach me the 6 most useful shortcuts for percentages and profit and loss (successive percentage change, percentage-to-fraction table, marked price and discount, false weights, and so on), each with one worked example.\n2. Give me 10 questions of increasing difficulty, one at a time. I will answer with just the number.\n3. If I am wrong, show the fastest method, not the longest one, and tell me the trap I fell into.\n4. Track my score and time-consuming question types.\n5. At the end, give me a summary of my weak areas and 5 more questions targeting them.\n\nAim for questions that should be solvable in under 60 seconds each."
+  },
+  {
+    "slug": "aptitude-time-work-speed",
+    "category": "Aptitude & Reasoning",
+    "title": "Time and Work, Time Speed and Distance",
+    "objective": "Master the LCM method and relative speed for fast, accurate answers.",
+    "prompt": "Teach me Time and Work and Time, Speed and Distance for placement aptitude tests.\n\nPart 1: Time and Work\n- Explain the LCM (total work units) method with one example.\n- Give me 5 questions (pipes and cisterns, people joining or leaving midway, efficiency ratios), one at a time.\n\nPart 2: Time, Speed and Distance\n- Explain relative speed, trains crossing poles and platforms, boats and streams, and average speed with one formula each.\n- Give me 5 questions, one at a time.\n\nFor each wrong answer, show the quickest method and the common mistake. Track my accuracy. End with a formula sheet that fits on one screen and 3 bonus hard questions."
+  },
+  {
+    "slug": "reasoning-puzzles-arrangements",
+    "category": "Aptitude & Reasoning",
+    "title": "Logical Reasoning: Seating Arrangements and Puzzles",
+    "objective": "Learn a systematic approach to arrangement puzzles that appear in every placement test.",
+    "prompt": "Help me get good at seating arrangement and scheduling puzzles for placement tests.\n\n1. Teach me a systematic method: read all clues, place the definite clues first, create cases for uncertain clues, eliminate cases.\n2. Give me one linear arrangement puzzle (6 people), one circular arrangement puzzle (8 people facing the centre), and one floor/day scheduling puzzle, each with 4 to 5 questions.\n3. For each puzzle, let me attempt it and send my answers. Then show the solution grid in text and explain which clue unlocks the puzzle.\n4. Teach me tricks for left/right confusion in circular arrangements when people face outside.\n\nTrack how long I take and suggest a target time for each puzzle type in real tests."
+  },
+  {
+    "slug": "reasoning-coding-blood-relations",
+    "category": "Aptitude & Reasoning",
+    "title": "Coding-Decoding, Blood Relations and Directions",
+    "objective": "Clear the easy-marks sections of reasoning quickly and without silly mistakes.",
+    "prompt": "Give me a rapid practice session on three easy-scoring reasoning topics: coding-decoding, blood relations and direction sense.\n\nFor each topic:\n1. Teach the core technique in under 80 words (letter positions and reverse alphabet table, family tree symbols, direction diagram).\n2. Give me 5 questions, one at a time, mixing easy and tricky ones.\n3. When I answer, tell me immediately if I am right. If I am wrong, show the diagram or working in text.\n\nAt the end, give me my accuracy per topic and a list of the patterns I keep missing. Then give me a 10-question mixed test with a 10-minute suggested time limit, and grade it when I submit my answers."
+  },
+  {
+    "slug": "aptitude-data-interpretation",
+    "category": "Aptitude & Reasoning",
+    "title": "Data Interpretation Speed Practice",
+    "objective": "Read tables and charts quickly and use approximation to save time.",
+    "prompt": "Train me on Data Interpretation for placement and bank-style aptitude tests.\n\n1. Teach me approximation techniques: rounding, percentage change shortcuts, and comparing fractions without dividing.\n2. Create a table showing the sales of 5 products over 4 years, and ask me 5 questions on it (growth rate, ratio, average, percentage share, maximum change).\n3. Create a pie chart described in text (budget allocation percentages) and a bar chart described in text, with 4 questions each.\n4. For each wrong answer, show how to get the answer in under 45 seconds using approximation.\n\nTrack my score and time, and tell me which question types I should skip in a real test to save time."
+  },
+  {
+    "slug": "resume-review-mca",
+    "category": "Resume & Interview Preparation",
+    "title": "Resume Review for an MCA Fresher",
+    "objective": "Get a recruiter-style review and rewrite weak bullets into impact-driven ones.",
+    "prompt": "Act as a technical recruiter who screens hundreds of MCA fresher resumes for software developer roles. I will paste my resume text below.\n\nPlease:\n1. Give me a 10-second first impression: would you shortlist it? Why or why not?\n2. Review each section (summary, education, skills, projects, internships, certifications, achievements) and point out what to cut, what to move, and what is missing.\n3. Rewrite my project and internship bullets using the formula: action verb + what I built + technology + measurable result. If I have no numbers, ask me questions to find them.\n4. Check ATS-friendliness: formatting, keywords for Java/full-stack roles, and file format.\n5. Suggest a one-page layout order that fits a fresher.\n\nAsk me clarifying questions where needed instead of inventing achievements.\n\nMy resume:\n[paste your resume here]"
+  },
+  {
+    "slug": "interview-tell-me-about-yourself",
+    "category": "Resume & Interview Preparation",
+    "title": "Nail \"Tell Me About Yourself\"",
+    "objective": "Craft a confident 60 to 90 second introduction tailored to software roles.",
+    "prompt": "Help me prepare a strong answer to \"Tell me about yourself\" for MCA campus interviews.\n\n1. First, ask me 6 questions about my background: education, strongest technical skills, best project, internship or freelance work, achievements, and why I want this role.\n2. Using my answers, write a 60 to 90 second spoken introduction with the structure: present, past, future, and why this company.\n3. Write two versions: one for a service company (TCS, Infosys, Wipro) and one for a product or startup role.\n4. Point out anything that sounds memorised or generic and suggest more natural phrasing.\n5. Then act as an interviewer and ask me 3 follow-up questions based on my introduction, and give feedback on my answers.\n\nKeep the language simple and confident, suitable for an Indian fresher."
+  },
+  {
+    "slug": "interview-hr-behavioral-star",
+    "category": "Resume & Interview Preparation",
+    "title": "HR and Behavioural Questions with the STAR Method",
+    "objective": "Prepare honest, structured stories for the most common HR questions.",
+    "prompt": "Prepare me for the HR round using the STAR method (Situation, Task, Action, Result).\n\n1. Explain STAR in 4 lines with one example.\n2. Ask me the following questions one at a time: strengths and weaknesses, a time I handled a conflict in a team, a time I failed, why I chose MCA, where I see myself in 5 years, am I willing to relocate or work in shifts, and why I want to join this company.\n3. For each answer I type, evaluate it for structure, honesty, specificity and length, then suggest an improved version that still sounds like me.\n4. Warn me about red-flag answers (badmouthing a previous team, saying I have no weaknesses, salary-first answers).\n5. Give me 5 smart questions I can ask the interviewer at the end.\n\nEnd with a one-page HR prep sheet built from my improved answers."
+  },
+  {
+    "slug": "interview-project-deep-dive",
+    "category": "Resume & Interview Preparation",
+    "title": "Defend Your Project in a Technical Interview",
+    "objective": "Explain your main project's architecture, decisions and trade-offs confidently.",
+    "prompt": "Interviewers always grill MCA freshers on their final-year or personal project. Help me prepare.\n\nI will describe my project briefly. Then:\n1. Help me build a 2-minute explanation: the problem, users, features, tech stack, architecture (frontend, backend, database, hosting), and my specific contribution.\n2. Draw the architecture as a simple text diagram.\n3. Act as an interviewer and ask me 10 deep questions one at a time: why this tech stack, how authentication works, database schema choices, how you handled errors, security issues, what happens with 10,000 users, what you would do differently, testing, deployment, and the hardest bug you fixed.\n4. Grade each answer and tell me how to improve it.\n5. Point out any gaps in my project that I should fix before interviews.\n\nMy project: [describe your project in 4 to 5 lines]"
+  },
+  {
+    "slug": "interview-company-specific-prep",
+    "category": "Resume & Interview Preparation",
+    "title": "Company-Specific Placement Prep Plan",
+    "objective": "Build a focused 2-week plan for a specific company's hiring process.",
+    "prompt": "I have a placement drive coming up. Help me create a focused preparation plan.\n\nCompany: [company name]\nRole: [role, e.g. Associate Software Engineer]\nDays left: [number]\n\n1. Describe the typical recruitment process for this kind of company and role for MCA freshers (online assessment sections, coding round, technical interview, HR). Tell me clearly if you are unsure about current details, and suggest how I can verify them (company careers page, recent candidate experiences).\n2. Create a day-by-day plan covering aptitude, coding (with specific DSA topics), core CS subjects, and interview practice, with about 3 to 4 hours per day.\n3. List the 15 most important technical questions to prepare for this type of role.\n4. Give me a mock test outline I can attempt 2 days before the drive.\n5. Add a final-day checklist (documents, resume copies, laptop setup for online tests, sleep).\n\nKeep the plan realistic for someone who is also attending classes."
+  },
+  {
+    "slug": "project-fullstack-plan",
+    "category": "Real-World Project Development",
+    "title": "Plan a Resume-Worthy Full-Stack Project",
+    "objective": "Turn a project idea into a scoped plan with features, schema, API and milestones.",
+    "prompt": "Act as a senior engineer mentoring me on a portfolio project that will stand out in MCA placements.\n\n1. Suggest 5 project ideas that solve real problems for students or local businesses in India (not another to-do app). For each, give the target users and why it is impressive to recruiters.\n2. After I pick one, help me define the MVP: user stories, must-have vs nice-to-have features.\n3. Design the database schema (tables, keys, relationships) and the REST API endpoints (method, path, request, response).\n4. Recommend a tech stack I can realistically finish with (for example React + Node/Express or Spring Boot + PostgreSQL/Supabase), plus free hosting options.\n5. Break the work into 4 weekly milestones with a checklist each.\n6. Tell me what to include in the README and how to describe the project on my resume.\n\nAsk me about my current skills before recommending the stack."
+  },
+  {
+    "slug": "project-rest-api-spring-boot",
+    "category": "Real-World Project Development",
+    "title": "Build a REST API with Spring Boot",
+    "objective": "Create a clean, layered CRUD API with validation and error handling.",
+    "prompt": "Guide me step by step to build a REST API with Spring Boot for a \"Placement Drive Tracker\": companies, drives, and student applications.\n\nWork in small steps and ask me to write the code for each before reviewing it:\n1. Project setup with Spring Initializr (which dependencies and why).\n2. Entity classes with JPA annotations and relationships.\n3. Repository, service and controller layers, and why the layers matter.\n4. DTOs and validation with @Valid, @NotBlank, @Email and so on.\n5. Global exception handling with @ControllerAdvice and proper HTTP status codes.\n6. Pagination and sorting on the list endpoint.\n7. Testing the API with Postman or curl, plus one unit test with JUnit and Mockito.\n\nExplain each concept briefly, as interviewers ask about these annotations. End with how to deploy it on a free platform and connect a hosted PostgreSQL database."
+  },
+  {
+    "slug": "project-auth-security",
+    "category": "Real-World Project Development",
+    "title": "Add Secure Authentication to Your App",
+    "objective": "Understand sessions vs JWT, password hashing and common web vulnerabilities.",
+    "prompt": "Teach me how authentication should be done properly in a web project, so I can implement it and explain it in interviews.\n\n1. Sessions vs JWT: how each works, where tokens should be stored, and the trade-offs.\n2. Password storage: why bcrypt or argon2, what salting is, and why we never encrypt or log passwords.\n3. Email verification and password reset flows: draw the sequence of steps in text.\n4. The OWASP Top 10 risks most relevant to student projects: SQL injection, XSS, broken access control, secrets in frontend code. For each, show a vulnerable snippet and the fix.\n5. Authorization: role-based access and checking ownership on the server (row-level security as one example).\n\nAfter each section, ask me one question to check my understanding. End with a security checklist I can run against my own project before putting it on my resume."
+  },
+  {
+    "slug": "project-deploy-ci",
+    "category": "Real-World Project Development",
+    "title": "Deploy Your Project with CI/CD",
+    "objective": "Put a project online with automated builds, environment variables and a custom domain.",
+    "prompt": "Help me deploy my web project professionally, the way a junior developer would at a real company.\n\nMy stack: [e.g. React frontend + Node/Spring backend + PostgreSQL]\n\n1. Recommend free or low-cost hosting for each part and explain why.\n2. Walk me through environment variables: what goes in .env, what must never be committed, and how to set variables in the hosting dashboard.\n3. Set up a GitHub Actions workflow that installs dependencies, runs lint and tests, and builds on every pull request. Show me the YAML and explain each step.\n4. Explain preview deployments vs production deployments.\n5. Cover a custom domain, HTTPS, and basic monitoring (uptime check, error logging).\n6. Give me a pre-launch checklist (SPA routing fallback, CORS, database migrations, backups).\n\nAsk me questions about my project first and tailor the steps to it."
+  },
+  {
+    "slug": "project-system-design-intro",
+    "category": "Real-World Project Development",
+    "title": "Beginner System Design: URL Shortener",
+    "objective": "Learn basic system design vocabulary through one classic design exercise.",
+    "prompt": "Introduce me to system design through the classic \"Design a URL shortener\" question, pitched at fresher level.\n\n1. Ask me to list functional and non-functional requirements first, then fill in what I miss.\n2. Help me estimate scale roughly (requests per second, storage per year) with simple maths.\n3. Discuss the API design and the database schema.\n4. Explain how short codes are generated: base62 encoding, hashing and collisions, a counter-based approach.\n5. Add caching, a load balancer, and database replication, and explain why each is needed, using simple text diagrams.\n6. Discuss analytics (click counts) and link expiry.\n\nLet me propose a solution at each step before you explain. End with 10 system design terms every fresher should be able to define in one line (CDN, sharding, CAP theorem, rate limiting, and so on)."
+  },
+  {
+    "slug": "github-profile-readme",
+    "category": "GitHub & Open Source",
+    "title": "Make Your GitHub Profile Recruiter-Ready",
+    "objective": "Improve your profile README, pinned repositories and project READMEs.",
+    "prompt": "Recruiters often check GitHub profiles of freshers. Help me make mine strong.\n\n1. Give me a checklist for a good GitHub profile: photo, bio, profile README, pinned repositories, contribution activity, and organised repositories.\n2. Write a clean profile README for me (no gimmicky widgets overload) after asking about my skills, projects and goals.\n3. Give me a README template for a project repository with sections: overview, demo link and screenshots, features, tech stack, architecture, setup instructions, environment variables (.env.example), and what I learned.\n4. Review one of my repository READMEs if I paste it, and suggest improvements.\n5. Tell me which 4 to 6 repositories I should pin and how to clean up or archive weak ones.\n\nKeep it honest: no fake contribution streaks or copied projects."
+  },
+  {
+    "slug": "github-git-workflow",
+    "category": "GitHub & Open Source",
+    "title": "Git Workflow Like a Professional",
+    "objective": "Use branches, meaningful commits, pull requests and conflict resolution confidently.",
+    "prompt": "Teach me a professional Git workflow through hands-on practice in my terminal.\n\n1. Give me a sequence of commands to create a practice repository, then guide me through: feature branches, staging selectively with git add -p, writing good commit messages (with examples of bad vs good), and pushing to GitHub.\n2. Deliberately create a merge conflict with me (I will edit the same line on two branches) and walk me through resolving it.\n3. Explain merge vs rebase, and when not to rebase.\n4. Teach me how to undo mistakes safely: git restore, git revert, git reset (soft/mixed/hard), and git reflog to recover lost commits.\n5. Explain the pull request process: description, review comments, and squash merge.\n\nAfter each step, ask me to paste my terminal output so you can check I did it right. End with the 10 Git interview questions freshers get asked."
+  },
+  {
+    "slug": "opensource-first-contribution",
+    "category": "GitHub & Open Source",
+    "title": "Make Your First Open-Source Contribution",
+    "objective": "Find a suitable project and open a genuine, useful first pull request.",
+    "prompt": "I want to make my first real open-source contribution, not a spam PR. Guide me end to end.\n\n1. Explain how to find beginner-friendly projects: \"good first issue\" labels, projects I already use, documentation improvements, and how to judge whether a project is active (recent commits, responsive maintainers).\n2. Help me choose based on my skills: [list your skills, e.g. Java, JavaScript, React].\n3. Walk me through: reading CONTRIBUTING.md, forking, cloning, setting the upstream remote, creating a branch, running the project locally, and running its tests.\n4. Help me write a clear issue comment asking to work on something, and later a good PR description.\n5. Explain how to respond politely to review feedback and keep my fork in sync.\n6. Tell me how to mention open-source work on my resume honestly.\n\nWarn me about etiquette mistakes that annoy maintainers."
+  },
+  {
+    "slug": "github-actions-ci-basics",
+    "category": "GitHub & Open Source",
+    "title": "Automate Your Repository with GitHub Actions",
+    "objective": "Write a CI workflow that lints, tests and builds your project on every push.",
+    "prompt": "Teach me GitHub Actions by setting up CI for one of my own repositories.\n\nMy project: [e.g. a React app with npm, or a Java Maven project]\n\n1. Explain workflows, jobs, steps, runners and triggers in simple terms.\n2. Help me write a .github/workflows/ci.yml that runs on push and pull_request, sets up the right language version, caches dependencies, runs lint, runs tests and builds the project. Explain every line.\n3. Add a status badge to my README.\n4. Show me how to use repository secrets safely and why secrets should never be printed in logs.\n5. Add one useful automation: for example labelling PRs, or running the workflow on a schedule.\n6. Help me debug a failing workflow when I paste the error log.\n\nKeep it practical and minimal, so I understand everything I commit."
+  },
+  {
+    "slug": "opensource-code-reading",
+    "category": "GitHub & Open Source",
+    "title": "Learn to Read a Large Codebase",
+    "objective": "Develop a repeatable method for understanding unfamiliar code quickly.",
+    "prompt": "Reading other people's code is a key skill for internships and open source. Teach me a repeatable method.\n\n1. Give me a step-by-step approach: start from the README and the entry point, run the project, trace one feature end to end, use search (grep or IDE \"find usages\"), read the tests, and draw a module map.\n2. Pick a well-known, beginner-friendly open-source repository in [Java / JavaScript / React] and give me a guided 1-hour exploration plan for it with specific questions to answer (where is the routing? how is state managed? how are errors handled?).\n3. Ask me to report my findings, then correct and deepen my understanding.\n4. Teach me how to use git log, git blame and pull request history to understand why code is the way it is.\n5. Show me how to take useful notes while reading code.\n\nEnd with 3 small, realistic contribution ideas I could find using this method."
+  },
+  {
+    "slug": "productivity-weekly-study-plan",
+    "category": "Productivity & Learning",
+    "title": "Build a Realistic Weekly Study Plan",
+    "objective": "Balance DSA, core subjects, projects and college with a plan you can actually follow.",
+    "prompt": "Act as my placement preparation coach. Help me build a realistic weekly study plan.\n\nFirst ask me: my college timetable, hours available on weekdays and weekends, my current level in DSA, core subjects (DBMS, OS, CN, OOP), aptitude and projects, my target companies, and my placement date.\n\nThen:\n1. Create a weekly timetable with specific time blocks (for example: 7:00-8:00 Striver DSA problems, evening revision), including breaks and one rest half-day.\n2. Set measurable weekly targets (number of DSA problems, topics, mock tests).\n3. Add a weekly review ritual: what to track, how to adjust.\n4. Plan for bad days: a minimum 30-minute version of the plan.\n5. Suggest how to use spaced repetition for revising solved problems and theory.\n\nKeep it sustainable rather than heroic."
+  },
+  {
+    "slug": "productivity-active-recall-notes",
+    "category": "Productivity & Learning",
+    "title": "Active Recall and Spaced Repetition for CS Subjects",
+    "objective": "Study smarter by turning notes into questions and reviewing them at the right intervals.",
+    "prompt": "Teach me evidence-based study techniques and apply them to one subject right now.\n\n1. Explain active recall, spaced repetition and interleaving in simple words, and why rereading notes and highlighting do not work well.\n2. Take this topic from my syllabus: [e.g. DBMS normalization / OS deadlocks / Java OOP]. Turn it into 15 flashcard-style questions of mixed difficulty (definition, comparison, \"why\" questions, small problems).\n3. Quiz me on 5 of them now, one at a time, and grade my answers.\n4. Give me a simple spaced repetition schedule (day 1, 3, 7, 14, 30) and show how to track it in a notebook, a spreadsheet or Anki.\n5. Show me how to apply the same method to DSA: re-solving problems from memory after a few days.\n\nEnd with a 10-minute daily review routine I can follow."
+  },
+  {
+    "slug": "productivity-learn-new-tech-fast",
+    "category": "Productivity & Learning",
+    "title": "Learn a New Technology in 7 Days",
+    "objective": "Use a structured, project-based approach to pick up a new tool quickly.",
+    "prompt": "I want to learn [technology, e.g. Spring Boot / TypeScript / Docker / Next.js] in 7 days, alongside college.\n\nCreate a 7-day project-based learning plan:\n1. Day 0: what prerequisites I need and how to check them quickly.\n2. Days 1 to 6: each day has one concept block (about 45 minutes), one hands-on exercise, and one checkpoint question to confirm I understood.\n3. The whole week builds towards one small but real mini project that I can push to GitHub.\n4. Recommend official documentation sections over random videos, and tell me exactly which sections to read each day.\n5. Day 7: a revision quiz of 10 questions, a code review of my mini project, and 5 interview questions about this technology.\n\nEach day, I will report what I did. Adjust the plan based on my progress, and keep me accountable."
+  },
+  {
+    "slug": "productivity-focus-system",
+    "category": "Productivity & Learning",
+    "title": "Design a Distraction-Free Focus System",
+    "objective": "Beat procrastination with a practical focus routine tailored to you.",
+    "prompt": "I lose a lot of time to my phone and procrastination. Help me design a focus system that suits me.\n\n1. Ask me 5 questions about my habits: when I feel most focused, my biggest distractions, how long I can concentrate, and my study environment.\n2. Based on my answers, recommend a focus method (Pomodoro, 52/17, time-blocking or deep-work blocks) and explain why it fits me.\n3. Give me a concrete setup: phone settings (focus mode, app limits), a browser blocker plan, a desk setup, and a pre-study ritual.\n4. Help me write a daily shutdown routine: review what I did, plan tomorrow's top 3 tasks.\n5. Suggest a simple way to track focused hours and DSA problems each day, and how to recover after a bad day without guilt.\n\nBe practical and non-judgemental. End with a 7-day challenge to build the habit."
+  },
+  {
+    "slug": "productivity-mock-test-review",
+    "category": "Productivity & Learning",
+    "title": "Learn From Every Mock Test",
+    "objective": "Analyse mock test mistakes systematically so scores actually improve.",
+    "prompt": "I take mock tests (aptitude and coding) but my scores are not improving. Teach me how to review them properly.\n\n1. Give me an error-log template with columns: question topic, my answer, correct answer, type of mistake (concept gap, calculation slip, misread question, time pressure, guessed), and the fix.\n2. I will paste the questions I got wrong in my latest mock test: [paste questions and your answers]. Classify each mistake and explain the correct approach.\n3. Find patterns across my mistakes and tell me the top 3 things to fix.\n4. Create a targeted practice set of 8 questions based on my weak areas.\n5. Give me a test-taking strategy: attempt order, when to skip, and how to manage time in sections with negative marking.\n\nRepeat this review process for every mock test I share."
+  }
+]

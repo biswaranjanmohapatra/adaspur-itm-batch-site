@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
-import { LogOut, Shield, User, Home, GraduationCap } from 'lucide-react';
+import { LogOut, Shield, User, Home, CalendarCheck } from 'lucide-react';
 import logo from '@/assets/logo.jpg';
 
 export default function DashboardNavbar() {
@@ -11,7 +11,7 @@ export default function DashboardNavbar() {
 
   const handleLogout = async () => {
     await signOut();
-    navigate('/login');
+    navigate('/login', { replace: true, state: { message: 'You have been signed out.' } });
   };
 
   return (
@@ -46,9 +46,26 @@ export default function DashboardNavbar() {
             <Home className="w-4 h-4" />
             Home
           </Link>
+          <Link
+            to="/app"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+          >
+            <CalendarCheck className="w-4 h-4" />
+            Daily Planner
+          </Link>
         </nav>
 
         <div className="flex items-center gap-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate('/app')}
+            className="md:hidden gap-2 border-primary/30 text-primary hover:bg-primary/10"
+            aria-label="Daily Planner"
+          >
+            <CalendarCheck className="w-4 h-4" />
+            <span className="hidden sm:inline">Planner</span>
+          </Button>
           {isAdmin && (
             <Button
               variant="outline"
