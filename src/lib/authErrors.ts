@@ -37,6 +37,16 @@ export function getAuthErrorMessage(error: unknown, operation: AuthOperation): s
     return 'Too many attempts. Please wait a minute and try again.';
   }
 
+  // Supabase's built-in email sender only delivers to the project team's own
+  // addresses until a custom SMTP server is configured; other failures to send
+  // the confirmation or reset email surface the same way.
+  if (
+    code === 'email_address_not_authorized' ||
+    /email address not authorized|error sending (confirmation|recovery|magic link|invite)? ?e?mail/.test(normalized)
+  ) {
+    return 'We could not send the email right now. Please try again later or contact your batch administrator.';
+  }
+
   if (code === 'invalid_credentials' || /invalid login credentials|invalid credentials/.test(normalized)) {
     return 'Email or password is incorrect.';
   }

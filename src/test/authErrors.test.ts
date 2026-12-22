@@ -48,4 +48,10 @@ describe('validateNewPassword', () => {
     expect(validateNewPassword('Passw0rd123', 'Passw0rd124')).toMatch(/do not match/);
     expect(validateNewPassword('Passw0rd123', 'Passw0rd123')).toBeNull();
   });
+  it('explains when Supabase cannot send the confirmation email', () => {
+    const expected = /could not send the email/;
+    expect(getAuthErrorMessage({ code: 'email_address_not_authorized', status: 400, message: 'Email address not authorized' }, 'registration')).toMatch(expected);
+    expect(getAuthErrorMessage({ status: 500, message: 'Error sending confirmation email' }, 'registration')).toMatch(expected);
+    expect(getAuthErrorMessage({ status: 500, message: 'Error sending recovery email' }, 'password reset')).toMatch(expected);
+  });
 });
