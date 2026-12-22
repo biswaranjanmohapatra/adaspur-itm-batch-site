@@ -31,6 +31,3 @@ dist-ssr
 # Local Supabase CLI state
 supabase/.branches
 supabase/.temp
-
-# Local Edge Function secrets
-supabase/functions/.env

@@ -449,19 +449,6 @@
     }
   },
 
-  // Edge Functions (JavaScript). The reminder sender is called by pg_cron with a
-  // shared secret, so it does not use a user JWT.
-  "functions": {
-    "send-daily-reminders": {
-      "verify_jwt": false,
-      "entrypoint": "./functions/send-daily-reminders/index.js"
-    },
-    "send-test-notification": {
-      "verify_jwt": true,
-      "entrypoint": "./functions/send-test-notification/index.js"
-    }
-  },
-
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.
