@@ -159,3 +159,24 @@ options include Resend and Brevo.
 3. Supabase raises the email limit to 30 an hour when you enable it in the
    dashboard; change it under **Authentication → Rate Limits** if needed.
 
+## Student profiles (quote, photo, LinkedIn)
+
+Migration `20261222000000_student_profiles.sql` adds:
+
+- `quote`, `photo_path` and `linkedin_url` on `registered_students`. Every new
+  student gets a random quote at signup; existing students without one get one
+  when the migration runs.
+- `get_batch_profiles(batch_id)`: the name, registration number, quote, photo and
+  LinkedIn link of everyone registered in a batch, for signed-in members of that
+  batch and admins. It never returns email addresses or mobile numbers.
+- `update_my_profile(quote, linkedin_url, photo_path)`: a student changes only
+  their own quote, photo and LinkedIn link.
+- Storage bucket `student-photos`: publicly readable (photos appear on cards);
+  each student can only upload, replace or delete files in the folder named after
+  their own user id. JPG/PNG/WebP up to 2 MB (the site resizes large photos).
+
+**Already set up a project with `full_setup.sql` before this was added?** Paste
+[`supabase/setup/02_student_profiles.sql`](../supabase/setup/02_student_profiles.sql)
+into the SQL Editor and click **Run**. It is safe to run more than once. A new,
+empty project only needs `full_setup.sql`, which now includes it.
+

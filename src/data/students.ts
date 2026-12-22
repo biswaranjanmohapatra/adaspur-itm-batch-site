@@ -11,6 +11,8 @@ export interface Student {
   isCoder?: boolean;
   photo?: string;
   bio?: string;
+  /** LinkedIn profile link, added by the student after registering. */
+  linkedin?: string;
 }
 
 export interface Batch {
