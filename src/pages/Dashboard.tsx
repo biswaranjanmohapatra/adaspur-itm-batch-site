@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -13,8 +13,7 @@ import {
   MessageSquare, 
   Calendar, 
   GraduationCap,
-  Bell,
-  CalendarCheck
+  Bell
 } from 'lucide-react';
 
 interface BatchMessage {
@@ -113,28 +112,6 @@ export default function Dashboard() {
               'Your account is signed in, but no student record is linked to it yet. Please contact your batch administrator so they can link your registration number.'}
           </div>
         )}
-
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <Card className="border-primary/20">
-            <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <CalendarCheck className="w-8 h-8 text-primary shrink-0" />
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-primary">Daily Planner</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Your daily Striver A2Z DSA problems, a Claude prompt for placement prep, streaks and reminders.
-                  </p>
-                </div>
-              </div>
-              <Link
-                to="/app"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Open planner
-              </Link>
-            </CardContent>
-          </Card>
-        </motion.div>
 
         {/* Stats Cards */}
         <motion.div

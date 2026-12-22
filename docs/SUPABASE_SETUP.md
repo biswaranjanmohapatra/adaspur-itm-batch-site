@@ -34,7 +34,15 @@ Nothing in this repository deletes data.
 
 1. Create a project at <https://supabase.com/dashboard> (pick the region closest
    to your students, e.g. Mumbai `ap-south-1`).
-2. Link and apply the migrations:
+2. Create the tables. Either way works; pick one.
+
+   **Without installing anything (recommended):** open the project's
+   **SQL Editor → New query**, paste the whole of
+   [`supabase/setup/full_setup.sql`](../supabase/setup/full_setup.sql) and click
+   **Run**. That file is all of `supabase/migrations/` in order. Run it once, on
+   the new empty project.
+
+   **Or with the Supabase CLI**, link and apply the migrations:
 
    ```bash
    npx supabase login
@@ -53,6 +61,11 @@ Nothing in this repository deletes data.
    also safe to push to the old project if you keep using it.
 
 ## 3. Dashboard settings (Authentication)
+
+Put the project URL and the **Publishable key** (Project Settings → API Keys,
+`sb_publishable_…`; the legacy `anon` key also works) into Vercel as
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then redeploy. Never use the
+`sb_secret_…` / `service_role` key there.
 
 | Where | Setting | Value |
 | --- | --- | --- |
