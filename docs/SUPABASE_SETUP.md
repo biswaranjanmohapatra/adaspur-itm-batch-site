@@ -75,7 +75,7 @@ Put the project URL and the **Publishable key** (Project Settings → API Keys,
 | | Password requirements | **Letters and digits** |
 | Authentication → URL Configuration | Site URL | `https://YOUR-DOMAIN` |
 | | Redirect URLs | `https://YOUR-DOMAIN/**` and `http://localhost:8080/**` (add any preview domain too) |
-| Authentication → Emails → SMTP | Custom SMTP | Recommended for production: the built-in sender is limited to a few emails per hour |
+| Authentication → Emails → SMTP | Custom SMTP | **Required** before students can register: without it Supabase only emails the project team's own addresses (others fail with "Email address not authorized") and at most 2 emails per hour |
 | Authentication → Attack protection | Leaked password protection | On (if your plan offers it) |
 | Authentication → Sign In / Providers | Anonymous sign-ins | Off |
 
@@ -143,3 +143,19 @@ npx supabase start
 
 Use the printed API URL and anon key in `.env.local`. Emails (confirmation,
 reset) are caught by Mailpit at <http://127.0.0.1:54324>.
+
+## Custom SMTP (required for student sign-up emails)
+
+Supabase's built-in sender refuses every address that is not a member of your
+Supabase organization's team, and sends at most 2 emails an hour. Verification
+and password-reset emails to students therefore need your own sender. Free
+options include Resend and Brevo.
+
+1. Create an account with the email service and copy its SMTP settings: host,
+   port, username and password (or API key used as the password).
+2. Supabase → **Authentication → Emails → SMTP Settings** → enable
+   **Custom SMTP**, paste the settings, set a sender address and name such as
+   `no-reply@yourdomain` / "ITM Batch", and save.
+3. Supabase raises the email limit to 30 an hour when you enable it in the
+   dashboard; change it under **Authentication → Rate Limits** if needed.
+
